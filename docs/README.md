@@ -10,6 +10,7 @@ This directory contains supporting documentation for the CSC10014 Smart Virtual 
 | `team.md` | Team members, assigned roles, and responsibilities. |
 | [`lab08/h1_prove_or_replace.md`](lab08/h1_prove_or_replace.md) | Lab 8 H1 audit proving and hardening AI-authored `logging_setup.py` with 13 edge-case tests. |
 | [`lab08/h2_reading.md`](lab08/h2_reading.md) | Lab 8 H2 reading reflection on OWASP Top 10 for LLM Applications (`LLM01: Prompt Injection`). |
+| [`lab08/c2_c3_debugging_and_bugs.md`](lab08/c2_c3_debugging_and_bugs.md) | Lab 8 Part C.2 logging-led debugging evidence and Part C.3 bug reports. |
 | [`lab07/u1-u4.md`](lab07/u1-u4.md) | Lab 7 U1–U4 Streamlit warm-up verification evidence. |
 | [`lab07/l1_sources.md`](lab07/l1_sources.md) | Lab 7 L1 source formatting implementation notes and verification. |
 | [`lab07/d4_acceptance.md`](lab07/d4_acceptance.md) | Lab 7 D.4 browser acceptance checklist and evidence screenshots. |
