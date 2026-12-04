@@ -25,3 +25,10 @@ def test_tuition_value():
 def test_tuition_out_of_range(credits):
     with pytest.raises(InvalidRequest):
         tuition(credits, 0, 450_000, 1.5, 30)
+
+
+def test_parse_negative_credits_rejected():
+    credits, retake = parse_credits("tuition for -5 credits and 2 retakes")
+    assert credits == -5
+    with pytest.raises(InvalidRequest):
+        tuition(credits, retake, 450_000, 1.5, 30)
