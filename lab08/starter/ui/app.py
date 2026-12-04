@@ -15,6 +15,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so "import ui...
 from ui.api_client import AssistantClient
 from ui.logic import EXAMPLES, WELCOME, format_sources, status_note, validate_input
 
+
+def submit_rating(client: AssistantClient, request_id: str, rating: int, confirmation: str) -> None:
+    if not client.send_feedback(request_id, rating):
+        st.session_state.rating_warning = "Could not save your feedback. Please try again."
+        return
+    st.session_state.rated.add(request_id)
+    st.session_state.rating_confirmation = confirmation
+
+
 st.set_page_config(page_title="FIT Study Assistant", page_icon="🎓")
 client = AssistantClient(os.getenv("ASSISTANT_API_URL", "http://127.0.0.1:8000"))
 
@@ -27,6 +36,10 @@ if "rated" not in st.session_state:
     st.session_state.rated = set()
 
 st.title("🎓 FIT Study Assistant")
+if confirmation := st.session_state.pop("rating_confirmation", None):
+    st.toast(confirmation)
+if warning := st.session_state.pop("rating_warning", None):
+    st.warning(warning)
 if not client.healthy():
     st.error("The assistant backend is not reachable. Start it with: uvicorn assistant_api.main:create_app --factory")
 
@@ -48,14 +61,13 @@ for i, m in enumerate(st.session_state.messages):
         rid = m.get("request_id")
         if rid and rid not in st.session_state.rated:
             c1, c2, _ = st.columns([1, 1, 6])
-            if c1.button("👍", key=f"up{i}"):
-                client.send_feedback(rid, 1)
-                st.session_state.rated.add(rid)
-                st.toast("Thanks for your feedback!")
-            if c2.button("👎", key=f"down{i}"):
-                client.send_feedback(rid, -1)
-                st.session_state.rated.add(rid)
-                st.toast("Thanks — we will look at this answer.")
+            c1.button("👍", key=f"up{i}", on_click=submit_rating, args=(client, rid, 1, "Thanks for your feedback!"))
+            c2.button(
+                "👎",
+                key=f"down{i}",
+                on_click=submit_rating,
+                args=(client, rid, -1, "Thanks — we will look at this answer."),
+            )
 
 # ---- new question ----------------------------------------------------------------
 question = st.chat_input("Ask about fees, offices or the handbook…") or st.session_state.pop("pending", None)
