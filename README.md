@@ -316,12 +316,12 @@ Part B warm-up (`lab08/practice/`) and H2 reading are individual exercises; the 
 
 | Member | ID | Primary responsibility | Rotation reviewer | Status & PR link | Done when |
 |---|---|---|---|---|---|
-| Nguyễn Phúc Khánh | 25125086 | Team Integration lead: C.2–C.3 logging/bug-report coordination, merge G1 + regression tests + ≥3 mitigations, README, tag `v0.8-tested` | Trần Thành Lợi | Pending | `pytest -q` & `redteam/run_redteam.py` green on `main`; `v0.8-tested` tagged |
+| Nguyễn Phúc Khánh | 25125086 | Team Integration lead: C.2–C.3 logging/bug-report coordination, merge G1 + regression tests + ≥3 mitigations, README, tag `v0.8-tested` | Lý Tuấn Kiệt | Pending | `pytest -q` & `redteam/run_redteam.py` green on `main`; `v0.8-tested` tagged |
 | Trần Phúc Khánh | 25125020 | Part D (D.1–D.5): G1 two injection patterns in `src/assistant_core/guard.py`, secrets/input/OWASP security checks | Nguyễn Minh Khang | Pending | `redteam/run_redteam.py` passes 12/12; `test_security.py` injection & secret tests pass |
 | Lý Tuấn Kiệt | 25125022 | Part B (BUG-1–BUG-3) in `lab08/practice/grades_utils.py` & `test_grades_utils.py` + Part C.1 debugger demo | Trần Phúc Khánh | Pending | 7/7 tests pass in `lab08/practice/test_grades_utils.py`; each fix verified by temporarily reverting |
 | Nguyễn Minh Khang | 25125018 | Part E: 3 regression tests in `tests/test_my_regressions.py` from Week-7 failures + `lab08/worksheets/failure_catalogue.md` (≥3 mitigations) | Đặng Xuân Phát | Pending | 3 regression tests fail on old code and pass on fix; ≥3 mitigations catalogued & tested |
-| Trần Thành Lợi | 25125059 | Part F: red-team exchange (`redteam/cases_for_<team>.jsonl`, run partner cases → `redteam/report.md`, debrief in `lab08/worksheets/redteam_exchange.md`, optional Bonus mitigation) | Lý Tuấn Kiệt | Pending | 8–10 partner cases across all 6 categories + controls; report & debrief recorded |
-| Đặng Xuân Phát | 25125062 | Homework H1 (prove/replace 1 AI-generated function with ≥5 edge-case tests in `docs/ai-use-log.md`) + H2 (OWASP LLM Top 10 reading & two sentences) | Nguyễn Phúc Khánh | Pending | ≥5 H1 tests pass (or function fixed/rewritten) & logged; H2 two sentences recorded |
+| Trần Thành Lợi | 25125059 | Part F: red-team exchange (`redteam/cases_for_<team>.jsonl`, run partner cases → `redteam/report.md`, debrief in `lab08/worksheets/redteam_exchange.md`, optional Bonus mitigation) | Nguyễn Phúc Khánh | Pending | 8–10 partner cases across all 6 categories + controls; report & debrief recorded |
+| Đặng Xuân Phát | 25125062 | Homework H1 (prove/replace 1 AI-generated function with ≥5 edge-case tests in `docs/ai-use-log.md`) + H2 (OWASP LLM Top 10 reading & two sentences) | Trần Thành Lợi | Pending | ≥5 H1 tests pass (or function fixed/rewritten) & logged; H2 two sentences recorded |
 
 ### Verification commands
 
