@@ -8,6 +8,7 @@ This directory contains supporting documentation for the CSC10014 Smart Virtual 
 |---|---|
 | `README.md` | Overview of project documentation and contribution guidelines. |
 | `team.md` | Team members, assigned roles, and responsibilities. |
+| [`lab08/b_c1_bugs_and_debugger.md`](lab08/b_c1_bugs_and_debugger.md) | Lab 8 Part B (BUG-1–BUG-3 fixes + regression tests) and Part C.1 (`pdb` debugger demos). |
 | [`lab07/u1-u4.md`](lab07/u1-u4.md) | Lab 7 U1–U4 Streamlit warm-up verification evidence. |
 | [`lab07/l1_sources.md`](lab07/l1_sources.md) | Lab 7 L1 source formatting implementation notes and verification. |
 | [`lab07/d4_acceptance.md`](lab07/d4_acceptance.md) | Lab 7 D.4 browser acceptance checklist and evidence screenshots. |

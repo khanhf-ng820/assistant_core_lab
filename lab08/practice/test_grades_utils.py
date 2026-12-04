@@ -1,4 +1,5 @@
 """Happy-path tests — they all pass, yet the module has three bugs. Add your regression tests below."""
+
 from grades_utils import add_grade, average, letter, top_n
 
 
@@ -19,6 +20,19 @@ def test_letter():
 
 
 # ---- your regression tests (one per bug report) -----------------------------
-# def test_bug1_average_empty(): ...
-# def test_bug2_top_n_returns_n(): ...
-# def test_bug3_add_grade_new_book_each_time(): ...
+def test_bug1_average_empty():
+    assert average([]) == 0.0
+
+
+def test_bug2_top_n_returns_n():
+    scores = {f"Student{i}": float(i) for i in range(1, 11)}
+    assert top_n(scores, 3) == ["Student10", "Student9", "Student8"]
+    assert top_n(scores, 1) == ["Student10"]
+
+
+def test_bug3_add_grade_new_book_each_time():
+    book_a = add_grade("An", 8.0)
+    book_b = add_grade("Binh", 6.0)
+    assert book_a == {"An": [8.0]}
+    assert book_b == {"Binh": [6.0]}
+    assert book_a is not book_b
