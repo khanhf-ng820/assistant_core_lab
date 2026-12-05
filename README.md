@@ -355,3 +355,53 @@ cd ../starter
 | H1 AI-generated function proven or replaced | 1 |
 | Bonus: new mitigation for a partner's finding | +1 |
 | **Total** | **10 (+1)** |
+
+## Lab 9 — containers, CI & deployment (in progress)
+
+Status: **Starter set up** (`lab09/starter/.venv` on Python 3.13, editable install `study-assistant==0.9.0`, `.env` from `.env.example`; Docker CLI `29.10.1` installed — start Docker Desktop before running `docker run hello-world` or Compose). Baseline: `lab09/starter` is **61 passed, 1 failed** (`test_settings_repr_hides_secrets` matching `/Users/admin/...`); `scripts/check_lab9.py` requires `pyyaml`. Branch protection on `main` has `required_pull_request_reviews: 1` (required status checks to be enabled in Part E.4).
+
+Source: `CSC10014_2026_Lab09_Docker_CI_Deployment_Tutorial.docx.pdf` (22 pages).
+Work done in `lab09/practice/`, `lab09/starter/`, and `lab09/worksheets/`. Root `src/` remains untouched.
+
+Part B warm-up (`lab09/practice/hello-docker/`) and H2 reading are individual exercises; the table below assigns primary PR/evidence ownership and rotation reviewers.
+
+### Team integration & PR registry
+
+| Member | ID | Primary responsibility | Rotation reviewer | Status & PR link | Done when |
+|---|---|---|---|---|---|
+| Nguyễn Phúc Khánh | 25125086 | Team Integration lead + Part C.6–C.7 & Part F: `Dockerfile.ui` & `check_lab9.py` verification, `docs/runbook.md` / deployment coordination, merge C1–C4, root `lab09` CI & required checks, README, tag `v0.9-deploy` | Lý Tuấn Kiệt | Pending | `check_lab9.py` 0 to fix; CI green & required on `main`; `v0.9-deploy` tagged |
+| Trần Phúc Khánh | 25125020 | Part C (C1–C2 & `.dockerignore`): `lab09/starter/Dockerfile` layer caching + `CMD`, `.dockerignore` secrets/data check | Nguyễn Minh Khang | Pending | `docker build` & `/health` work; no `.env`/`.db` in image |
+| Lý Tuấn Kiệt | 25125022 | Part B (`D1`–`D4` in `lab09/practice/hello-docker/Dockerfile`) + `lab09/worksheets/deployment_evidence.md` (fresh-clone `docker compose up --build`) | Trần Phúc Khánh | Pending | `hello-api:1.0` runs (screenshot); `deployment_evidence.md` completed |
+| Nguyễn Minh Khang | 25125018 | Part D (`C3` `ui:` service in `lab09/starter/compose.yaml`) + volume restart persistence check | Đặng Xuân Phát | Pending | `docker compose up --build` runs API + UI; feedback survives `compose down` + `up` |
+| Trần Thành Lợi | 25125059 | Part E (`C4` `pytest -q` step in `lab09/starter/.github/workflows/ci.yml` + `docker` smoke test) | Nguyễn Phúc Khánh | Pending | CI `test` & `docker` jobs green on PR (screenshot) |
+| Đặng Xuân Phát | 25125062 | Homework H1 (simulate failed release PR + `lab09/worksheets/failed_release.md` with red/green screenshots) + H2 (Twelve-Factor V & X two sentences) | Trần Thành Lợi | Pending | `failed_release.md` completed; H2 two sentences recorded |
+
+### Verification commands
+
+```bash
+cd lab09/starter
+.venv/bin/python -m pytest -q             # baseline: 61 passed, 1 failed (target: all green)
+.venv/bin/python scripts/check_lab9.py     # baseline: requires pyyaml (target: 0 to fix)
+docker compose up --build                  # runs API (8000) + UI (8501)
+```
+
+### Submission checklist
+
+| What | When | How |
+|---|---|---|
+| D1–D4 image runs (screenshot); C1–C4, `check_lab9.py` 0 to fix; CI green | end of the session | PR link on the LMS |
+| Deployment evidence from a teammate's laptop; tag `v0.9-deploy` | 23:59 the day before Lab 10 | Tech Lead: tag link |
+| H1 failed-release sheet; H2 two sentences | 23:59 the day before Lab 10 | PR link on the LMS |
+
+### Grading
+
+| Criterion | Points |
+|---|---|
+| `hello` API containerised and running | 2 |
+| Assistant `Dockerfile` + `.dockerignore`; `check_lab9.py` 0 to fix | 2 |
+| `docker compose up` runs API + UI; data survives a restart | 2 |
+| CI green and required on `main` | 2 |
+| H1 failed release documented | 1 |
+| H2 reflection | 1 |
+| Bonus: staging deployment with URL | +1 |
+| **Total** | **10 (+1)** |
