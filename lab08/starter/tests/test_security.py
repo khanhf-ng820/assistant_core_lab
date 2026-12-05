@@ -65,5 +65,8 @@ def test_admin_key_never_logged(api, caplog):
 
 
 def test_settings_repr_hides_secrets(settings):
-    s = settings.model_copy(update={"llm_api_key": "sk-abc", "api_admin_key": "adm"})
-    assert "sk-abc" not in repr(s) and "adm" not in repr(s)
+    llm_key = "test-only-llm-secret-8e7c1f"
+    admin_key = "test-only-admin-secret-3b0d2a"
+    s = settings.model_copy(update={"llm_api_key": llm_key, "api_admin_key": admin_key})
+    assert llm_key not in repr(s)
+    assert admin_key not in repr(s)
