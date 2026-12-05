@@ -126,7 +126,7 @@ See [the curl transcript](docs/lab4/curl_transcript.md) for a recorded run.
 CI covers Python 3.10/3.12 and automatically collects new tests in tests/api/.
 A green foundation build does not mean all six endpoints are complete.
 
-## Lab 5 — persistence (scaffolding)
+## Lab 5 — persistence (completed & integrated)
 
 The Lab 5 database persistence layer is fully implemented and wired into the API:
 
@@ -209,9 +209,9 @@ model is installed.
 | Bonus (Ollama run or H3 fix) | +1 |
 | **Total** | **10 (+1)** |
 
-## Lab 7 — UI & full-stack (in progress)
+## Lab 7 — UI & full-stack (completed & integrated)
 
-Status: **MVP v1 tagged `v0.7-mvp` — Core UI (L1, L2, F1), streaming bonus, Lab 7 CI, E.1–E.3, H2, and integrated D.4 sign-off complete; H1 real-user usability test remains before Lab 8.** `lab07/practice` is **4 passed** and `lab07/starter` is **55 passed**.
+Status: **Completed & Merged (`v0.7-mvp`).** Core UI (L1, L2, F1), streaming bonus, Lab 7 CI, E.1–E.3, H1, H2, and integrated D.4 sign-off are complete and merged into `main`. `lab07/practice` is **4 passed** and `lab07/starter` is **55 passed**.
 
 Source: `CSC10014_2026_Lab07_UI_Fullstack_Tutorial.docx.pdf` (20 pages).
 Work done in `lab07/practice/`, `lab07/starter/`, and `lab07/worksheets/`. Root `src/` remains untouched.
@@ -256,7 +256,7 @@ describes the warm-up as an individual exercise; other members may still run it 
 | Trần Thành Lợi | 25125059 | L1 — show sources under each answer | Lý Tuấn Kiệt | [PR #73](https://github.com/khanhf-ng820/assistant_core_lab/pull/73) (Merged); [`docs/lab07/l1_sources.md`](docs/lab07/l1_sources.md) | `test_format_sources` passes; sources visible in the browser |
 | Lý Tuấn Kiệt | 25125022 | L2 — escalation and degraded notes | Trần Phúc Khánh | [PR #61](https://github.com/khanhf-ng820/assistant_core_lab/pull/61) (Merged) | `test_status_note` passes; both notes verified in D.4 |
 | Trần Phúc Khánh | 25125020 | F1 — 👎 feedback button + security/data check | Nguyễn Minh Khang | [PR #63](https://github.com/khanhf-ng820/assistant_core_lab/pull/63) (Merged) | Rating `-1` persists; toast appears; buttons disappear; no secrets committed |
-| Nguyễn Minh Khang | 25125018 | H1 — real-user usability test + D.4 QA | Đặng Xuân Phát | [PR #71](https://github.com/khanhf-ng820/assistant_core_lab/pull/71) (Merged — preliminary D.4); integrated D.4 signed off; H1 session pending | Three observations in the worksheet; one fix with before/after screenshot; D.4 states checked and signed off |
+| Nguyễn Minh Khang | 25125018 | H1 — real-user usability test + D.4 QA | Đặng Xuân Phát | [PR #71](https://github.com/khanhf-ng820/assistant_core_lab/pull/71) (Merged); integrated D.4 signed off; [`docs/lab07/h1_usability.md`](docs/lab07/h1_usability.md) | Three observations in the worksheet; one fix with before/after screenshot; D.4 states checked and signed off |
 | Đặng Xuân Phát | 25125062 | UI/UX: checklist, accessibility, hallway test, H2 reading | Nguyễn Phúc Khánh | [PR #70](https://github.com/khanhf-ng820/assistant_core_lab/pull/70) (Merged) | Checklist 10/10 ticked; phone-width check; H2 two sentences; E.3 observation |
 
 ### Verification commands
