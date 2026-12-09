@@ -65,5 +65,6 @@ def test_admin_key_never_logged(api, caplog):
 
 
 def test_settings_repr_hides_secrets(settings):
-    s = settings.model_copy(update={"llm_api_key": "sk-abc", "api_admin_key": "adm"})
-    assert "sk-abc" not in repr(s) and "adm" not in repr(s)
+    s = settings.model_copy(update={"llm_api_key": "sk-abc", "api_admin_key": "adm-secret-9f3k"})
+    # use values that cannot collide with file paths (e.g. /Users/admin/...) in the repr
+    assert "sk-abc" not in repr(s) and "adm-secret-9f3k" not in repr(s)
