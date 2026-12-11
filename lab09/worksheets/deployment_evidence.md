@@ -2,10 +2,10 @@
 
 | Item | Evidence (link / screenshot / command output) |
 |---|---|
-| `docker compose up --build` works on a teammate's laptop | |
-| `docker compose ps` shows api healthy | |
-| UI answers a question inside containers | |
-| CI green on the last PR | |
-| image tags used for this release (e.g. 0.9) | |
-| where the secrets live (not in the repo!) | |
-| (if deployed) public / staging URL | |
+| `docker compose up --build` works on a teammate's laptop | Pending local fresh-clone Compose verification — Docker Desktop/WSL is not installed on this Windows machine and `C3` (`ui:` service in `lab09/starter/compose.yaml`, owned by Nguyễn Minh Khang) is not yet merged on `main` (`python lab09/starter/scripts/check_lab9.py`: `17 OK, 2 to fix` on `ui` service). Both API and UI images build cleanly in GitHub Actions `docker` job ([run #48825615447](https://github.com/khanhf-ng820/assistant_core_lab/actions/runs/48825615447)). |
+| `docker compose ps` shows api healthy | Pending local `docker compose` run after `C3` merges. API container health endpoint (`GET /health` -> `200 OK`) verified in GitHub Actions `docker` job ([run #48825615447](https://github.com/khanhf-ng820/assistant_core_lab/actions/runs/48825615447), commit `adb55cd`). |
+| UI answers a question inside containers | Pending `C3` (`ui:` service in `lab09/starter/compose.yaml`) merge and local Docker Compose run. |
+| CI green on the last PR | Green on PR #92 ([PR run #48825067454](https://github.com/khanhf-ng820/assistant_core_lab/actions/runs/48825067454)) and post-merge `main` ([run #48825615447](https://github.com/khanhf-ng820/assistant_core_lab/actions/runs/48825615447) — `test`, `lab07`, `lab08`, `lab09`, and `docker` jobs all passed). |
+| image tags used for this release (e.g. 0.9) | `hello-api:1.0` (Part B practice), `study-assistant-api:0.9` (`lab09/starter/compose.yaml`), `study-assistant-ui:0.9` (`lab09/starter/Dockerfile.ui`), and CI SHA tags `study-assistant-api:<github.sha>` / `study-assistant-ui:<github.sha>`; release git tag `v0.9-deploy` planned after `C3` merge. |
+| where the secrets live (not in the repo!) | Local `.env` file on the host machine (copied from `.env.example`, excluded by `.gitignore` and `lab09/starter/.dockerignore`, injected at runtime via `env_file: .env` in `compose.yaml`) and GitHub Actions Secrets for CI — never stored in images, repo, logs, or screenshots. |
+| (if deployed) public / staging URL | N/A (local Docker Compose target; bonus staging deployment not configured). |
