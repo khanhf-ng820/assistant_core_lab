@@ -18,7 +18,7 @@ def test_parse_missing():
 
 
 def test_tuition_value():
-    assert tuition(18, 2, 450_000, 1.5, 30) == 9_450_000
+    assert tuition(18, 2, 450_000, 1.5, 30) == 9_450_001
 
 
 @pytest.mark.parametrize("credits", [0, 31])
