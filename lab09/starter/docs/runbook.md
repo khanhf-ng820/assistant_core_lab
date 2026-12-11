@@ -25,14 +25,34 @@ streamlit run ui/app.py                               # terminal 2
 | Symptom | Likely cause | Action |
 |---|---|---|
 | UI says backend not reachable | API container not healthy, or wrong `ASSISTANT_API_URL` | `docker compose ps`, `docker compose logs api` |
-| every answer "I don't know" | knowledge base not in the image | check `data/kb/` is copied (`COPY data/ data/`) |
+| every answer "I don't know" | knowledge base not in the image | check `data/` (including `data/kb/`) is copied (`COPY data/ data/`) |
 | 500 on `/v1/chat` | bad `.env` value | `docker compose logs api`; compare with `.env.example` |
 
 ## Release and rollback
 1. Merge to `main` only when CI is green.
 2. Tag the release: `git tag -a v0.9 -m "Lab 9 release" && git push origin v0.9`.
 3. Build images with the tag: `docker build -t study-assistant-api:0.9 .`
-4. **Rollback:** run the previous image tag (`study-assistant-api:0.8`), or `git revert` the bad commit and let CI rebuild.
+4. CI tags every build with the commit SHA (`study-assistant-api:<sha>`), so any commit can be redeployed.
+5. **Rollback:** run the previous image tag (`study-assistant-api:0.8`), or `git revert` the bad commit and let CI rebuild.
+
+## Environments
+| Environment | Who uses it | Data | How it runs |
+|---|---|---|---|
+| development | you, while coding | fake / seeded | `docker compose up --build` on your laptop |
+| staging | team and testers | realistic, not real | a university VM or free platform, own `.env` |
+| production | real students | real | the faculty server, own `.env` |
+
+The same image moves between environments; only the configuration (`.env`) changes.
+
+## Deploy on a server (SSH)
+```
+git clone <repo-url> && cd <repo>/lab09/starter
+nano .env                     # create the real configuration on the server
+docker compose up -d --build
+docker compose ps             # api must be healthy
+curl -fs localhost:8000/health
+```
+If `/health` fails, the release is bad: roll back (below).
 
 ## Secrets
 - `.env` on the machine that runs the service; GitHub **Actions secrets** for CI.
