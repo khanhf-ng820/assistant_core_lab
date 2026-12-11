@@ -1,10 +1,12 @@
 # never copy these into an image
-.env
+**/.env
+**/.env.*
 .venv/
 .git/
 **/__pycache__/
 *.pyc
-*.db
+**/*.db
+**/*.db-*
 .pytest_cache/
 .ruff_cache/
 redteam/report.md
