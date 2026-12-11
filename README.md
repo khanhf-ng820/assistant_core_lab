@@ -358,6 +358,8 @@ cd ../starter
 
 ## Lab 9 — containers, CI & deployment (in progress)
 
+Integration lead progress: root CI jobs `lab09` (lint, tests, red-team, eval, `check_lab9.py`) and `docker` (build API/UI images, `/health` smoke test) are added; `lab09/starter` tests are green (62 passed) after making `test_settings_repr_hides_secrets` path-independent; `pyyaml` is pinned for `check_lab9.py`. `check_lab9.py` stays at 6 to fix until C1–C4 (teammates) are merged; then enable required checks `lab09` and `docker` on `main` and tag `v0.9-deploy`.
+
 Status: **Starter set up** (`lab09/starter/.venv` on Python 3.13, editable install `study-assistant==0.9.0`, `.env` from `.env.example`; Docker CLI `29.10.1` installed — start Docker Desktop before running `docker run hello-world` or Compose). Baseline: `lab09/starter` is **61 passed, 1 failed** (`test_settings_repr_hides_secrets` matching `/Users/admin/...`); `scripts/check_lab9.py` requires `pyyaml`. Branch protection on `main` has `required_pull_request_reviews: 1` (required status checks to be enabled in Part E.4).
 
 Source: `CSC10014_2026_Lab09_Docker_CI_Deployment_Tutorial.docx.pdf` (22 pages).

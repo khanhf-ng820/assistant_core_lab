@@ -88,3 +88,57 @@ jobs:
         run: |
           python redteam/run_redteam.py
           python redteam/run_redteam.py redteam/cases_for_partner.jsonl
+
+  lab09:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "lab09/starter/requirements.txt"
+      - name: Install Lab 9 starter
+        working-directory: lab09/starter
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -e .
+      - name: Lab 9 lint
+        working-directory: lab09/starter
+        run: ruff check .
+      - name: Lab 9 starter tests
+        if: ${{ !cancelled() }}
+        working-directory: lab09/starter
+        run: python -m pytest -q
+      - name: Lab 9 red-team suite
+        if: ${{ !cancelled() }}
+        working-directory: lab09/starter
+        run: python redteam/run_redteam.py
+      - name: Lab 9 evaluation (offline stub model)
+        if: ${{ !cancelled() }}
+        working-directory: lab09/starter
+        run: python eval/compare_paths.py
+      - name: Lab 9 self-check (Dockerfile, compose, CI)
+        if: ${{ !cancelled() }}
+        working-directory: lab09/starter
+        run: python scripts/check_lab9.py
+
+  docker:
+    needs: lab09
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        working-directory: lab09/starter
+        run: docker build -t study-assistant-api:${{ github.sha }} .
+      - name: Build UI image
+        working-directory: lab09/starter
+        run: docker build -f Dockerfile.ui -t study-assistant-ui:${{ github.sha }} .
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name api -p 8000:8000 study-assistant-api:${{ github.sha }}
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8000/health
+      - name: Show API logs on failure
+        if: failure()
+        run: docker logs api
