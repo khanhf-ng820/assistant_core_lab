@@ -356,14 +356,12 @@ cd ../starter
 | Bonus: new mitigation for a partner's finding | +1 |
 | **Total** | **10 (+1)** |
 
-## Lab 9 — containers, CI & deployment (in progress)
+## Lab 9 — containers, CI & deployment (completed & integrated)
 
-Integration lead progress: root CI jobs `lab09` (lint, tests, red-team, eval, `check_lab9.py`) and `docker` (build API/UI images, `/health` smoke test) are added; `lab09/starter` tests are green (62 passed) after making `test_settings_repr_hides_secrets` path-independent; `pyyaml` is pinned for `check_lab9.py`. `check_lab9.py` stays at 6 to fix until C1–C4 (teammates) are merged; then enable required checks `lab09` and `docker` on `main` and tag `v0.9-deploy`.
-
-Status: **Starter set up** (`lab09/starter/.venv` on Python 3.13, editable install `study-assistant==0.9.0`, `.env` from `.env.example`; Docker CLI `29.10.1` installed — start Docker Desktop before running `docker run hello-world` or Compose). Baseline: `lab09/starter` is **61 passed, 1 failed** (`test_settings_repr_hides_secrets` matching `/Users/admin/...`); `scripts/check_lab9.py` requires `pyyaml`. Branch protection on `main` has `required_pull_request_reviews: 1` (required status checks to be enabled in Part E.4).
+Status: **Completed & integrated** (`check_lab9.py` reports **19 OK, 0 to fix**; `lab09/starter` **62 passed, 0 failed**; root CI `lab09` & `docker` jobs strict and green, GHCR staging images published on `main`, and required status checks enabled on `main`).
 
 Source: `CSC10014_2026_Lab09_Docker_CI_Deployment_Tutorial.docx.pdf` (22 pages).
-Work done in `lab09/practice/`, `lab09/starter/`, and `lab09/worksheets/`. Root `src/` remains untouched.
+Work done in `lab09/practice/`, `lab09/starter/`, `lab09/worksheets/`, and `docs/lab09/`. Root `src/` remains untouched.
 
 Part B warm-up (`lab09/practice/hello-docker/`) and H2 reading are individual exercises; the table below assigns primary PR/evidence ownership and rotation reviewers.
 
@@ -371,19 +369,20 @@ Part B warm-up (`lab09/practice/hello-docker/`) and H2 reading are individual ex
 
 | Member | ID | Primary responsibility | Rotation reviewer | Status & PR link | Done when |
 |---|---|---|---|---|---|
-| Nguyễn Phúc Khánh | 25125086 | Team Integration lead + Part C.6–C.7 & Part F: `Dockerfile.ui` & `check_lab9.py` verification, `docs/runbook.md` / deployment coordination, merge C1–C4, root `lab09` CI & required checks, README, tag `v0.9-deploy` | Lý Tuấn Kiệt | Pending | `check_lab9.py` 0 to fix; CI green & required on `main`; `v0.9-deploy` tagged |
-| Trần Phúc Khánh | 25125020 | Part C (C1–C2 & `.dockerignore`): `lab09/starter/Dockerfile` layer caching + `CMD`, `.dockerignore` secrets/data check | Nguyễn Minh Khang | Pending | `docker build` & `/health` work; no `.env`/`.db` in image |
-| Lý Tuấn Kiệt | 25125022 | Part B (`D1`–`D4` in `lab09/practice/hello-docker/Dockerfile`) + `lab09/worksheets/deployment_evidence.md` (fresh-clone `docker compose up --build`) | Trần Phúc Khánh | Pending | `hello-api:1.0` runs (screenshot); `deployment_evidence.md` completed |
-| Nguyễn Minh Khang | 25125018 | Part D (`C3` `ui:` service in `lab09/starter/compose.yaml`) + volume restart persistence check | Đặng Xuân Phát | Pending | `docker compose up --build` runs API + UI; feedback survives `compose down` + `up` |
-| Trần Thành Lợi | 25125059 | Part E (`C4` `pytest -q` step in `lab09/starter/.github/workflows/ci.yml` + `docker` smoke test) | Nguyễn Phúc Khánh | Pending | CI `test` & `docker` jobs green on PR (screenshot) |
-| Đặng Xuân Phát | 25125062 | Homework H1 (simulate failed release PR + `lab09/worksheets/failed_release.md` with red/green screenshots) + H2 (Twelve-Factor V & X two sentences) | Trần Thành Lợi | Pending | `failed_release.md` completed; H2 two sentences recorded |
+| Nguyễn Phúc Khánh | 25125086 | Team Integration lead + Part C.6–C.7 & Part F: `Dockerfile.ui` & `check_lab9.py` verification, `docs/runbook.md` / `compose.staging.yaml` / GHCR, merge C1–C4, strict `lab09` & `docker` CI & required checks, README, tag `v0.9-deploy` | Lý Tuấn Kiệt | Merged ([#88](https://github.com/khanhf-ng820/assistant_core_lab/pull/88)) + wrap-up | `check_lab9.py` 0 to fix; CI green & required on `main`; `v0.9-deploy` tagged |
+| Trần Phúc Khánh | 25125020 | Part C (C1–C2 & `.dockerignore`): `lab09/starter/Dockerfile` layer caching + `CMD`, `.dockerignore` secrets/data check | Nguyễn Minh Khang | Merged ([#92](https://github.com/khanhf-ng820/assistant_core_lab/pull/92)) | `docker build` & `/health` work; no `.env`/`.db` in image |
+| Lý Tuấn Kiệt | 25125022 | Part B (`D1`–`D4` in `lab09/practice/hello-docker/Dockerfile`) + `lab09/worksheets/deployment_evidence.md` (fresh-clone `docker compose up --build`) | Trần Phúc Khánh | Merged ([#94](https://github.com/khanhf-ng820/assistant_core_lab/pull/94)) | `hello-api:1.0` runs; `deployment_evidence.md` completed |
+| Nguyễn Minh Khang | 25125018 | Part D (`C3` `ui:` service in `lab09/starter/compose.yaml`) + volume restart persistence check | Đặng Xuân Phát | Merged ([#98](https://github.com/khanhf-ng820/assistant_core_lab/pull/98)) | `docker compose up --build` runs API + UI; feedback survives `compose down` + `up` |
+| Trần Thành Lợi | 25125059 | Part E (`C4` `pytest -q` step in `lab09/starter/.github/workflows/ci.yml` + `docker` smoke test) | Nguyễn Phúc Khánh | Merged ([#91](https://github.com/khanhf-ng820/assistant_core_lab/pull/91)) | CI `test` & `docker` jobs green on PR |
+| Đặng Xuân Phát | 25125062 | Homework H1 (simulate failed release PR + `lab09/worksheets/failed_release.md` with red/green screenshots) + H2 (Twelve-Factor V & X two sentences) | Trần Thành Lợi | Merged ([#95](https://github.com/khanhf-ng820/assistant_core_lab/pull/95)) | `failed_release.md` completed; H2 two sentences recorded |
 
 ### Verification commands
 
 ```bash
 cd lab09/starter
-.venv/bin/python -m pytest -q             # baseline: 61 passed, 1 failed (target: all green)
-.venv/bin/python scripts/check_lab9.py     # baseline: requires pyyaml (target: 0 to fix)
+.venv/bin/python -m pytest -q             # 62 passed
+.venv/bin/python scripts/check_lab9.py     # 19 OK, 0 to fix
+python3 scripts/check_compose_persistence.py  # builds API+UI, verifies UI->API & volume persistence
 docker compose up --build                  # runs API (8000) + UI (8501)
 ```
 

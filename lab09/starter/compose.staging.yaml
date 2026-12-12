@@ -1,0 +1,32 @@
+# Staging / production Compose file using immutable GHCR images built by CI.
+# Usage:
+#   cp .env.example .env && nano .env
+#   IMAGE_TAG=0.9 docker compose -f compose.staging.yaml up -d
+services:
+  api:
+    image: ghcr.io/khanhf-ng820/study-assistant-api:${IMAGE_TAG:-0.9}
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/assistant.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - assistant-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  ui:
+    image: ghcr.io/khanhf-ng820/study-assistant-ui:${IMAGE_TAG:-0.9}
+    environment:
+      ASSISTANT_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  assistant-data:
