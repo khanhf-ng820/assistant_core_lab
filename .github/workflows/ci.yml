@@ -138,7 +138,24 @@ jobs:
       - name: Build UI image
         working-directory: lab09/starter
         run: docker build -f Dockerfile.ui -t study-assistant-ui:${{ github.sha }} .
+      - name: Verify Compose startup and feedback persistence
+        working-directory: lab09/starter
+        run: python3 scripts/check_compose_persistence.py
+      - name: Verify the Lab 9 hello-docker warm-up
+        working-directory: lab09/practice/hello-docker
+        run: |
+          docker build -t hello-api:1.0 .
+          container=$(docker run -d -p 127.0.0.1::8000 hello-api:1.0)
+          trap 'docker rm -f "$container"' EXIT
+          address=$(docker port "$container" 8000/tcp)
+          if ! curl --retry 20 --retry-all-errors --retry-delay 1 --retry-max-time 30 --max-time 3 \
+            -fsS "http://$address/openapi.json" -o /dev/null; then
+            docker logs "$container"
+            exit 1
+          fi
+          echo "hello-api:1.0 OpenAPI endpoint reachable"
       - name: Smoke test the API container
+        id: smoke_api
         # TODO: remove continue-on-error once teammates merge C1-C2
         continue-on-error: true
         run: |
@@ -146,5 +163,5 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
           curl -fs http://127.0.0.1:8000/health
       - name: Show API logs on failure
-        if: failure()
-        run: docker logs api
+        if: ${{ !cancelled() && steps.smoke_api.outcome == 'failure' }}
+        run: docker logs api || true
