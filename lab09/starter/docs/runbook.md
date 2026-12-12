@@ -55,7 +55,7 @@ curl -fs localhost:8000/health
 If `/health` fails, the release is bad: roll back (below).
 
 ## Deploy from GHCR staging images
-On `main` pushes, CI publishes `ghcr.io/khanhf-ng820/study-assistant-api` and `ghcr.io/khanhf-ng820/study-assistant-ui` tagged `:0.9` and `:<sha>`.
+On `main` pushes, CI publishes `ghcr.io/khanhf-ng820/assistant_core_lab/study-assistant-api` and `ghcr.io/khanhf-ng820/assistant_core_lab/study-assistant-ui` tagged `:0.9` and `:<sha>`.
 ```
 cp .env.example .env && nano .env
 IMAGE_TAG=0.9 docker compose -f compose.staging.yaml pull

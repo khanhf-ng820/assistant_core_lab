@@ -4,7 +4,7 @@
 #   IMAGE_TAG=0.9 docker compose -f compose.staging.yaml up -d
 services:
   api:
-    image: ghcr.io/khanhf-ng820/study-assistant-api:${IMAGE_TAG:-0.9}
+    image: ghcr.io/khanhf-ng820/assistant_core_lab/study-assistant-api:${IMAGE_TAG:-0.9}
     env_file: .env
     environment:
       DATABASE_URL: sqlite:////data/assistant.db
@@ -19,7 +19,7 @@ services:
       retries: 5
 
   ui:
-    image: ghcr.io/khanhf-ng820/study-assistant-ui:${IMAGE_TAG:-0.9}
+    image: ghcr.io/khanhf-ng820/assistant_core_lab/study-assistant-ui:${IMAGE_TAG:-0.9}
     environment:
       ASSISTANT_API_URL: http://api:8000
     ports:

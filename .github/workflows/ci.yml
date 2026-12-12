@@ -173,12 +173,12 @@ jobs:
       - name: Push staging images to GHCR
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: |
-          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          docker tag study-assistant-api:${{ github.sha }} ghcr.io/$OWNER/study-assistant-api:0.9
-          docker tag study-assistant-api:${{ github.sha }} ghcr.io/$OWNER/study-assistant-api:${{ github.sha }}
-          docker tag study-assistant-ui:${{ github.sha }} ghcr.io/$OWNER/study-assistant-ui:0.9
-          docker tag study-assistant-ui:${{ github.sha }} ghcr.io/$OWNER/study-assistant-ui:${{ github.sha }}
-          docker push ghcr.io/$OWNER/study-assistant-api:0.9
-          docker push ghcr.io/$OWNER/study-assistant-api:${{ github.sha }}
-          docker push ghcr.io/$OWNER/study-assistant-ui:0.9
-          docker push ghcr.io/$OWNER/study-assistant-ui:${{ github.sha }}
+          REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          docker tag study-assistant-api:${{ github.sha }} ghcr.io/$REPO/study-assistant-api:0.9
+          docker tag study-assistant-api:${{ github.sha }} ghcr.io/$REPO/study-assistant-api:${{ github.sha }}
+          docker tag study-assistant-ui:${{ github.sha }} ghcr.io/$REPO/study-assistant-ui:0.9
+          docker tag study-assistant-ui:${{ github.sha }} ghcr.io/$REPO/study-assistant-ui:${{ github.sha }}
+          docker push ghcr.io/$REPO/study-assistant-api:0.9
+          docker push ghcr.io/$REPO/study-assistant-api:${{ github.sha }}
+          docker push ghcr.io/$REPO/study-assistant-ui:0.9
+          docker push ghcr.io/$REPO/study-assistant-ui:${{ github.sha }}
