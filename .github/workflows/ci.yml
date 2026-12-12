@@ -172,6 +172,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push staging images to GHCR
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
         run: |
           REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           docker tag study-assistant-api:${{ github.sha }} ghcr.io/$REPO/study-assistant-api:0.9
