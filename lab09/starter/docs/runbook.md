@@ -54,6 +54,16 @@ curl -fs localhost:8000/health
 ```
 If `/health` fails, the release is bad: roll back (below).
 
+## Deploy from GHCR staging images
+On `main` pushes, CI publishes `ghcr.io/khanhf-ng820/study-assistant-api` and `ghcr.io/khanhf-ng820/study-assistant-ui` tagged `:0.9` and `:<sha>`.
+```
+cp .env.example .env && nano .env
+IMAGE_TAG=0.9 docker compose -f compose.staging.yaml pull
+IMAGE_TAG=0.9 docker compose -f compose.staging.yaml up -d
+# Rollback to an earlier commit SHA:
+IMAGE_TAG=<previous-sha> docker compose -f compose.staging.yaml up -d
+```
+
 ## Secrets
 - `.env` on the machine that runs the service; GitHub **Actions secrets** for CI.
 - Never in the image, the repository, logs or screenshots.

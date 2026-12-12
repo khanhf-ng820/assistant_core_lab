@@ -120,19 +120,18 @@ jobs:
         run: python eval/compare_paths.py
       - name: Lab 9 self-check (Dockerfile, compose, CI)
         if: ${{ !cancelled() }}
-        # TODO: remove continue-on-error once teammates merge C1-C4
-        continue-on-error: true
         working-directory: lab09/starter
         run: python scripts/check_lab9.py
 
   docker:
     needs: lab09
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Build API image
-        # TODO: remove continue-on-error once teammates merge C1-C2
-        continue-on-error: true
         working-directory: lab09/starter
         run: docker build -t study-assistant-api:${{ github.sha }} .
       - name: Build UI image
@@ -156,12 +155,30 @@ jobs:
           echo "hello-api:1.0 OpenAPI endpoint reachable"
       - name: Smoke test the API container
         id: smoke_api
-        # TODO: remove continue-on-error once teammates merge C1-C2
-        continue-on-error: true
         run: |
           docker run -d --name api -p 8000:8000 study-assistant-api:${{ github.sha }}
+          trap 'docker rm -f api || true' EXIT
           for i in $(seq 1 20); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
           curl -fs http://127.0.0.1:8000/health
       - name: Show API logs on failure
         if: ${{ !cancelled() && steps.smoke_api.outcome == 'failure' }}
         run: docker logs api || true
+      - name: Log in to GitHub Container Registry
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push staging images to GHCR
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker tag study-assistant-api:${{ github.sha }} ghcr.io/$OWNER/study-assistant-api:0.9
+          docker tag study-assistant-api:${{ github.sha }} ghcr.io/$OWNER/study-assistant-api:${{ github.sha }}
+          docker tag study-assistant-ui:${{ github.sha }} ghcr.io/$OWNER/study-assistant-ui:0.9
+          docker tag study-assistant-ui:${{ github.sha }} ghcr.io/$OWNER/study-assistant-ui:${{ github.sha }}
+          docker push ghcr.io/$OWNER/study-assistant-api:0.9
+          docker push ghcr.io/$OWNER/study-assistant-api:${{ github.sha }}
+          docker push ghcr.io/$OWNER/study-assistant-ui:0.9
+          docker push ghcr.io/$OWNER/study-assistant-ui:${{ github.sha }}
