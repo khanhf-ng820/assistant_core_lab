@@ -29,6 +29,11 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
 
   # Optional: a local LLM. Then set LLM_PROVIDER=ollama and LLM_BASE_URL=http://ollama:11434 in .env
   # ollama:

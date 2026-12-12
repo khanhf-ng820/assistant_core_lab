@@ -6,7 +6,6 @@ import tempfile
 import time
 import uuid
 from pathlib import Path
-from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 STARTER = Path(__file__).resolve().parents[1]
@@ -26,17 +25,17 @@ def request(url, *, payload=None, key=None):
         return response.status, response.read()
 
 
-def wait_for_ui():
+def wait_for_http(url):
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         try:
-            status, _ = request(UI_HEALTH)
+            status, _ = request(url)
             if status == 200:
                 return
-        except (URLError, TimeoutError):
+        except OSError:
             pass
         time.sleep(1)
-    raise RuntimeError("Streamlit did not become healthy within 30 seconds")
+    raise RuntimeError(f"{url} did not become healthy within 30 seconds")
 
 
 def exercise_stack(directory):
@@ -65,7 +64,8 @@ def exercise_stack(directory):
     try:
         compose("up", "--build", "--wait", "--wait-timeout", "120")
         first_container = compose("ps", "-q", "api", capture=True).stdout.strip()
-        wait_for_ui()
+        wait_for_http(API + "/health")
+        wait_for_http(UI_HEALTH)
         compose(
             "exec",
             "-T",
@@ -98,12 +98,13 @@ def exercise_stack(directory):
         second_container = compose("ps", "-q", "api", capture=True).stdout.strip()
         if not first_container or not second_container or first_container == second_container:
             raise RuntimeError("Compose did not recreate the API container")
-        wait_for_ui()
+        wait_for_http(API + "/health")
+        wait_for_http(UI_HEALTH)
         status, raw_entries = request(API + "/v1/feedback", key=key)
         if status != 200 or original not in json.loads(raw_entries):
             raise RuntimeError("Saved feedback record disappeared after Compose down/up")
         print("Feedback persisted after Compose down/up with a new API container.", flush=True)
-    except (RuntimeError, URLError, TimeoutError, subprocess.CalledProcessError):
+    except (RuntimeError, OSError, subprocess.CalledProcessError):
         compose("logs", "--no-color", check=False)
         raise
     finally:
